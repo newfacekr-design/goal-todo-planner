@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { formatWeekRange } from '../../domain/dates';
 import { filterTasks, type DueFilter, type TaskFilter } from '../../domain/filter';
@@ -27,12 +27,11 @@ function readFilter(q: URLSearchParams): TaskFilter {
 
 /** 모든 주의 할 일 검색·필터. 조건은 URL 에 남아 새로고침·공유해도 유지된다. */
 export function TaskSearch() {
-  const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
   const state = usePlanner();
   const urlFilter = readFilter(params);
-  // 검색어는 입력창이 직접 가진다. URL 로만 묶으면 router.replace 가 전환(transition)이라
+  // 검색어는 입력창이 직접 가진다. URL 로만 묶으면 useSearchParams 갱신이 전환(transition)이라
   // 글자를 칠 때마다 옛 값으로 되돌아가고, 한글 조합 입력도 깨진다. URL 에는 잠시 뒤 쓴다.
   const [query, setQuery] = useState(urlFilter.query ?? '');
   const filter: TaskFilter = { ...urlFilter, query };
@@ -44,7 +43,8 @@ export function TaskSearch() {
     if (value) next.set(key, value);
     else next.delete(key);
     const qs = next.toString();
-    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+    // router.replace 는 서버 응답 뒤에야 URL 을 바꿔, 연달아 고르면 앞의 조건이 사라진다. 이것은 바로 바꾼다.
+    window.history.replaceState(null, '', qs ? `${pathname}?${qs}` : pathname);
   }
 
   const urlQuery = urlFilter.query ?? '';
@@ -111,7 +111,7 @@ export function TaskSearch() {
             className="ghost"
             onClick={() => {
               setQuery('');
-              router.replace(pathname, { scroll: false });
+              window.history.replaceState(null, '', pathname);
             }}
           >
             조건 지우기

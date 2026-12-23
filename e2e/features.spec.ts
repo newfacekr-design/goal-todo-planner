@@ -172,3 +172,21 @@ test('검색·필터: 조건을 조합하고, URL 에 남아 새로고침해도 
   await expect(page).toHaveURL(/\/week\?w=2030-01-21/);
   await expect(cards(page, 'algorithm 정리')).toHaveCount(1);
 });
+
+test('검색·필터: 서버 응답이 느려도 연달아 고른 조건이 사라지지 않는다', async ({ page }) => {
+  await page.goto('/tasks');
+  await expect(page.getByTestId('result-count')).toBeVisible();
+  await page.route(/_rsc=/, async (route) => {
+    await new Promise((done) => setTimeout(done, 700));
+    await route.continue();
+  });
+  await page.getByLabel('할 일 검색').fill('abc');
+  await page.getByLabel('우선순위 필터').selectOption('high');
+  await page.getByLabel('상태 필터').selectOption('doing');
+  await expect(page).toHaveURL(/q=abc/);
+  await page.waitForTimeout(1500); // 늦은 응답이 있다면 도착할 시간
+  await expect(page).toHaveURL(/priority=high/);
+  await expect(page).toHaveURL(/status=doing/);
+  await expect(page.getByLabel('우선순위 필터')).toHaveValue('high');
+  await expect(page.getByLabel('상태 필터')).toHaveValue('doing');
+});
