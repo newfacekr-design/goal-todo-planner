@@ -62,7 +62,7 @@ function Form({
         onChange={(e) => setDescription(e.target.value)}
       />
       <div className="row">
-        <button type="submit">{submitLabel}</button>
+        <button type="submit" className={initial ? undefined : 'soft'}>{submitLabel}</button>
         {onCancel && (
           <button type="button" className="ghost" onClick={onCancel}>
             취소
@@ -94,8 +94,10 @@ export function ThreeYearGoals() {
 
   return (
     <section className="page" aria-label="3년 목표 영역">
-      <h2>3년 목표</h2>
-      <p className="hint">가장 먼 방향입니다. 1년 목표를 여기에 연결할 수 있습니다(선택).</p>
+      <div className="page-head">
+        <h2>3년 목표</h2>
+        <p className="hint">가장 먼 방향입니다. 1년 목표를 여기에 연결할 수 있습니다(선택).</p>
+      </div>
       <div className="card">
         <Form submitLabel="3년 목표 추가" onSubmit={(g) => state.addThreeYearGoal(g)} />
       </div>
@@ -123,11 +125,11 @@ export function ThreeYearGoals() {
                   </span>{' '}
                   {g.title}
                 </h3>
-                <div className="row">
-                  <button className="ghost" onClick={() => setEditingId(g.id)}>
+                <div className="actions">
+                  <button className="quiet" onClick={() => setEditingId(g.id)}>
                     수정
                   </button>
-                  <button className="ghost danger" onClick={() => remove(g)}>
+                  <button className="quiet danger" onClick={() => remove(g)}>
                     삭제
                   </button>
                 </div>

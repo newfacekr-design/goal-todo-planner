@@ -49,7 +49,7 @@ function WeekGoalForm({
   }
 
   return (
-    <form className="row wrap" onSubmit={submit}>
+    <form className="row wrap week-goal-form" onSubmit={submit}>
       <input aria-label="주간 목표 이름" maxLength={MAX_TITLE} placeholder="이번 주 목표" value={title} onChange={(e) => setTitle(e.target.value)} />
       <select aria-label="연결할 1년 목표" value={yearGoalId} onChange={(e) => setYearGoalId(e.target.value)}>
         <option value="">1년 목표 선택</option>
@@ -59,7 +59,7 @@ function WeekGoalForm({
           </option>
         ))}
       </select>
-      <button type="submit">{submitLabel}</button>
+      <button type="submit" className={initial ? undefined : 'soft'}>{submitLabel}</button>
       {onCancel && (
         <button type="button" className="ghost" onClick={onCancel}>
           취소
@@ -99,33 +99,33 @@ export function Week({ weekStart, onChangeWeek, onGoYearGoals }: Props) {
   return (
     <div className="page">
       <div className="row spread week-nav">
-        <button className="ghost" onClick={() => onChangeWeek(addWeeks(weekStart, -1))}>
-          ◀ 이전 주
-        </button>
         <h2>
           {formatWeekRange(weekStart)}
           {weekStart === thisWeek && <span className="badge now">이번 주</span>}
         </h2>
         <div className="row">
+          <button className="ghost" onClick={() => onChangeWeek(addWeeks(weekStart, -1))}>
+            ← 이전 주
+          </button>
           {weekStart !== thisWeek && (
             <button className="ghost" onClick={() => onChangeWeek(thisWeek)}>
               이번 주로
             </button>
           )}
           <button className="ghost" onClick={() => onChangeWeek(addWeeks(weekStart, 1))}>
-            다음 주 ▶
+            다음 주 →
           </button>
         </div>
       </div>
 
       <CarryOverBar weekStart={weekStart} />
 
-      <div className="card">
+      <div className="card section hero">
         <h3>주간 진행률</h3>
         <ProgressBar value={weekProgress(state, weekStart)} label="주간 진행률" />
       </div>
 
-      <div className="card">
+      <div className="card section">
         <h3>
           주간 목표 <span className="count">{goals.length}/{MAX_WEEK_GOALS}</span>
         </h3>
@@ -155,11 +155,11 @@ export function Week({ weekStart, onChangeWeek, onGoYearGoals }: Props) {
                       › {yearTitle(g.yearGoalId) ?? '연결된 1년 목표 없음'}
                     </span>
                   </div>
-                  <div className="row">
-                    <button className="ghost" onClick={() => setEditingGoal(g.id)}>
+                  <div className="actions">
+                    <button className="quiet" onClick={() => setEditingGoal(g.id)}>
                       수정
                     </button>
-                    <button className="ghost danger" onClick={() => removeGoal(g)}>
+                    <button className="quiet danger" onClick={() => removeGoal(g)}>
                       삭제
                     </button>
                   </div>
@@ -184,7 +184,7 @@ export function Week({ weekStart, onChangeWeek, onGoYearGoals }: Props) {
         )}
       </div>
 
-      <div className="card">
+      <div className="card section">
         <div className="row spread">
           <h3>할 일</h3>
           <div className="segmented" role="group" aria-label="보기 방식">
@@ -212,7 +212,7 @@ export function Week({ weekStart, onChangeWeek, onGoYearGoals }: Props) {
         ) : (
           <Board
             name="요일"
-            minColumnWidth={120}
+            compact
             columns={DAY_COLUMNS}
             tasks={tasks}
             columnOf={(t) => (t.day === null ? 'none' : String(t.day))}
@@ -224,7 +224,7 @@ export function Week({ weekStart, onChangeWeek, onGoYearGoals }: Props) {
       <RecurrencePanel startWeek={weekStart > thisWeek ? weekStart : thisWeek} />
 
       <div className="two-col">
-        <div className="card">
+        <div className="card section">
           <h3>주간 메모</h3>
           <textarea
             aria-label="주간 메모"
@@ -234,7 +234,7 @@ export function Week({ weekStart, onChangeWeek, onGoYearGoals }: Props) {
             onChange={(e) => state.setWeekNote(weekStart, { memo: e.target.value })}
           />
         </div>
-        <div className="card">
+        <div className="card section">
           <h3>주간 회고</h3>
           <textarea
             aria-label="주간 회고"

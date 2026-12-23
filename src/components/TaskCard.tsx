@@ -89,11 +89,11 @@ export function TaskCard({ task, draggable = true }: Props) {
             </option>
           ))}
         </select>
-        <button className="ghost" onClick={() => setEditing(true)}>
+        <button className="quiet" onClick={() => setEditing(true)}>
           수정
         </button>
         <button
-          className="ghost danger"
+          className="quiet danger"
           onClick={() => {
             if (window.confirm(`"${task.title}"을(를) 삭제할까요?`)) state.deleteTask(task.id);
           }}

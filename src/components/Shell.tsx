@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, type ReactNode } from 'react';
 import { usePlanner } from '../store/usePlanner';
+import { ThemeToggle } from './ThemeToggle';
 
 const NAV = [
   { href: '/', label: '대시보드' },
@@ -28,21 +29,24 @@ export function Shell({ user, children }: Props) {
   return (
     <>
       <header className="topbar">
-        <h1>목표 · 할 일 플래너</h1>
-        <nav>
-          {NAV.map((n) => (
-            <Link key={n.href} href={n.href} aria-current={pathname === n.href ? 'page' : undefined}>
-              {n.label}
-            </Link>
-          ))}
-        </nav>
-        {/* 일반 폼 전송: 페이지를 새로 열어 메모리에 남은 이 사용자의 데이터도 지운다 */}
-        <form className="account" action="/auth/logout" method="post">
-          {/* eslint-disable-next-line @next/next/no-img-element -- GitHub 이 이미 작은 크기로 준다 */}
-          <img src={user.avatarUrl} alt="" width={28} height={28} />
-          <span>{user.username}</span>
-          <button className="ghost">로그아웃</button>
-        </form>
+        <div className="topbar-inner">
+          <h1>목표 · 할 일 플래너</h1>
+          <nav>
+            {NAV.map((n) => (
+              <Link key={n.href} href={n.href} aria-current={pathname === n.href ? 'page' : undefined}>
+                {n.label}
+              </Link>
+            ))}
+          </nav>
+          {/* 일반 폼 전송: 페이지를 새로 열어 메모리에 남은 이 사용자의 데이터도 지운다 */}
+          <form className="account" action="/auth/logout" method="post">
+            {/* eslint-disable-next-line @next/next/no-img-element -- GitHub 이 이미 작은 크기로 준다 */}
+            <img src={user.avatarUrl} alt="" width={28} height={28} />
+            <span>{user.username}</span>
+            <ThemeToggle />
+            <button className="quiet">로그아웃</button>
+          </form>
+        </div>
       </header>
       {syncError && (
         <div className="banner" role="alert">
@@ -56,7 +60,7 @@ export function Shell({ user, children }: Props) {
         {loadState === 'ready' ? (
           children
         ) : loadState === 'error' ? (
-          <div className="card" role="alert">
+          <div className="card section error-card" role="alert">
             <p className="error">데이터를 불러오지 못했습니다: {loadError}</p>
             <button onClick={() => void load()}>다시 시도</button>
           </div>

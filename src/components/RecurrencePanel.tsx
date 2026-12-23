@@ -31,9 +31,11 @@ export function RecurrencePanel({ startWeek }: { startWeek: string }) {
   const describe = (ds: number[]) => (ds.length === 7 ? '매일' : `매주 ${ds.map((d) => DAY_LABEL[d]).join('·')}`);
 
   return (
-    <div className="card">
-      <h3>반복 할 일</h3>
-      <p className="hint">한 번 만들면 이번 주부터 매주 고른 요일에 할 일이 생깁니다. 지난 주에는 만들지 않습니다.</p>
+    <div className="card section">
+      <div>
+        <h3>반복 할 일</h3>
+        <p className="hint">한 번 만들면 이번 주부터 매주 고른 요일에 할 일이 생깁니다. 지난 주에는 만들지 않습니다.</p>
+      </div>
       <form className="recurrence-form" onSubmit={submit}>
         <input
           aria-label="반복 할 일 이름"
@@ -50,7 +52,7 @@ export function RecurrencePanel({ startWeek }: { startWeek: string }) {
               {l}
             </label>
           ))}
-          <button type="button" className="ghost" onClick={() => setDays(days.length === 7 ? [] : ALL_DAYS)}>
+          <button type="button" className="quiet" onClick={() => setDays(days.length === 7 ? [] : ALL_DAYS)}>
             매일
           </button>
         </fieldset>
@@ -62,7 +64,7 @@ export function RecurrencePanel({ startWeek }: { startWeek: string }) {
             </option>
           ))}
         </select>
-        <button type="submit">반복 추가</button>
+        <button type="submit" className="soft">반복 추가</button>
         {error && (
           <p className="error" role="alert">
             {error}
@@ -77,7 +79,7 @@ export function RecurrencePanel({ startWeek }: { startWeek: string }) {
                 <strong>{r.title}</strong> <span className="hint">{describe(r.days)}</span>
               </span>
               <button
-                className="ghost danger"
+                className="quiet danger"
                 onClick={() => {
                   if (window.confirm(`"${r.title}" 반복을 멈출까요? 이미 만든 할 일은 남습니다.`)) deleteRecurrence(r.id);
                 }}

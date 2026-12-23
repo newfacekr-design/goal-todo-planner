@@ -23,7 +23,7 @@ test('반복 할 일: 이번 주와 다음 주에 자동으로 생기고, 지난
   await expect(page.getByRole('listitem', { name: '반복: 아침 운동' })).toContainText('매주 월·수');
 
   // 다음 주로 가면 그 주에도 생긴다
-  await saved(page, () => page.getByRole('button', { name: '다음 주 ▶' }).click(), '/materialize');
+  await saved(page, () => page.getByRole('button', { name: '다음 주 →' }).click(), '/materialize');
   await expect(cards(page, '아침 운동')).toHaveCount(2);
 
   // 지난 주에는 생기지 않는다

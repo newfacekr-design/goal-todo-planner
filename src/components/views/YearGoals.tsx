@@ -105,8 +105,10 @@ export function YearGoals() {
   return (
     <div className="page">
       <ThreeYearGoals />
-      <h2>1년 목표</h2>
-      <p className="hint">1년 동안 이루고 싶은 큰 방향입니다. 주간 목표는 여기서 만든 목표에 연결됩니다.</p>
+      <div className="page-head goals-divider">
+        <h2>1년 목표</h2>
+        <p className="hint">1년 동안 이루고 싶은 큰 방향입니다. 주간 목표는 여기서 만든 목표에 연결됩니다.</p>
+      </div>
       <div className="card">
         <GoalForm submitLabel="1년 목표 추가" onSubmit={(g) => state.addYearGoal(g)} />
       </div>
@@ -132,11 +134,11 @@ export function YearGoals() {
                 <h3>
                   <span className="year-tag">{g.year}</span> {g.title}
                 </h3>
-                <div className="row">
-                  <button className="ghost" onClick={() => setEditingId(g.id)}>
+                <div className="actions">
+                  <button className="quiet" onClick={() => setEditingId(g.id)}>
                     수정
                   </button>
-                  <button className="ghost danger" onClick={() => remove(g)}>
+                  <button className="quiet danger" onClick={() => remove(g)}>
                     삭제
                   </button>
                 </div>

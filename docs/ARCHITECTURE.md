@@ -23,6 +23,8 @@
 - 로그인: `github.ts`(OAuth state + PKCE), `auth.ts`(세션, `requireUser`, `getUserDb`), `userDb.ts`(한 사용자의 문서만 보이는 Db). `src/app/auth/` — `GET /auth/github`, `GET /auth/github/callback`, `POST /auth/logout`
 - `src/app/(app)/` — 로그인해야 보이는 화면. 로그인 화면은 `src/app/login/`
 - `src/app/api/` — REST(로그인하지 않으면 401): `GET /api/planner`, `POST /api/{three-year-goals,year-goals,week-goals,tasks,recurrences}`, `PATCH|DELETE /api/{...}/[id]`(반복은 DELETE 만), `PATCH /api/week-notes/[weekStart]`, `POST /api/recurrences/[id]/materialize` {weekStart} → {recurrence, created}, `POST /api/tasks/carry-over` {from, to} → {movedIds}
+- `src/app/globals.css` — 화면 스타일 전부. 색·간격·그림자는 맨 위 변수로만 쓴다. 색은 `light-dark(라이트, 다크)`
+- 화면 모드: 기기 설정을 따르고, `ThemeToggle` 로 고르면 `theme` 쿠키에 남아 `src/app/layout.tsx` 가 `<html data-theme>` 로 넣는다
 - `src/store/usePlanner.ts` — 낙관적 갱신: domain 으로 먼저 화면에 반영하고, 저장은 대기열로 순서대로 보낸다. 저장이 실패하면 배너를 띄우고, 대기 중인 저장이 없을 때 서버 상태를 다시 불러온다. id 는 클라이언트가 `crypto.randomUUID()` 로 만들어 `_id` 로 저장
 - `src/components/` — 화면. `views/` 는 페이지 단위(`/`, `/goals`(3년·1년 목표), `/week?w=YYYY-MM-DD`(반복·이월 포함), `/tasks?q=&status=&priority=&due=`(검색·필터))
 

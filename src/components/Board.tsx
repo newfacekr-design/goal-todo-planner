@@ -25,8 +25,8 @@ interface Props {
   onMove: (taskId: string, columnId: string) => void;
   /** 접근성 안내용 이름 (예: "상태", "요일") */
   name: string;
-  /** 열의 최소 너비(px). 요일 보기처럼 열이 많으면 작게. */
-  minColumnWidth?: number;
+  /** 요일 보기처럼 열이 많을 때 열을 좁게 */
+  compact?: boolean;
 }
 
 /**
@@ -80,7 +80,7 @@ function ColumnView({ column, tasks }: { column: Column; tasks: Task[] }) {
   );
 }
 
-export function Board({ columns, tasks, columnOf, onMove, name, minColumnWidth = 200 }: Props) {
+export function Board({ columns, tasks, columnOf, onMove, name, compact = false }: Props) {
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
     useSensor(KeyboardSensor, { coordinateGetter: columnKeyboardCoordinates }),
@@ -112,7 +112,7 @@ export function Board({ columns, tasks, columnOf, onMove, name, minColumnWidth =
         },
       }}
     >
-      <div className="board" style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(${minColumnWidth}px, 1fr))` }}>
+      <div className={`board${compact ? ' compact' : ''}`} style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(auto, 1fr))` }}>
         {columns.map((c) => (
           <ColumnView key={c.id} column={c} tasks={tasks.filter((t) => columnOf(t) === c.id)} />
         ))}
